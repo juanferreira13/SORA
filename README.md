@@ -8,6 +8,7 @@ Abra `index.html` no navegador.
 
 ## Publicação
 
-Projeto Vercel: https://sora-portfolio-juanf4.vercel.app
+Projeto Vercel: https://sora-juanf4.vercel.app
 
 Os cards de portfólio são apresentações conceituais, exceto NordGas, identificado como protótipo. Substitua-os por capturas reais quando os arquivos aprovados estiverem disponíveis.
+
