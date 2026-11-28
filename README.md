@@ -1,11 +1,13 @@
-# SORA — UX/UI & Design Digital
+# SORA — Estúdio Digital
 
-Site institucional da SORA, feito em HTML, CSS e JavaScript sem etapa de build.
+Site institucional da SORA, em HTML, CSS e JavaScript sem etapa de build. O arquivo de publicação é `index.html`; os assets locais ficam em `assets/`.
 
 ## Desenvolvimento local
 
-Abra `index.html` no navegador. As imagens e a fonte local ficam em `assets/`.
+Abra `index.html` no navegador.
 
 ## Publicação
 
-Projeto publicado no Vercel: https://sora-portfolio-juanf4.vercel.app
+Projeto Vercel: https://sora-portfolio-juanf4.vercel.app
+
+Os cards de portfólio são apresentações conceituais, exceto NordGas, identificado como protótipo. Substitua-os por capturas reais quando os arquivos aprovados estiverem disponíveis.
