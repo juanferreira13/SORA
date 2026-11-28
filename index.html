@@ -149,7 +149,7 @@
 <script>
 const menu=document.getElementById('menu'),open=document.getElementById('menuOpen');
 const topbar=document.querySelector('.topbar'),darkSections=new Set();
-if('IntersectionObserver' in window){const contrastObserver=new IntersectionObserver(entries=>{entries.forEach(e=>e.isIntersecting?darkSections.add(e.target):darkSections.delete(e.target));topbar.classList.toggle('light',darkSections.size>0)},{threshold:.55});document.querySelectorAll('.work,.manifesto').forEach(section=>contrastObserver.observe(section))}
+if('IntersectionObserver' in window){const contrastObserver=new IntersectionObserver(entries=>{entries.forEach(e=>e.isIntersecting?darkSections.add(e.target):darkSections.delete(e.target));topbar.classList.toggle('light',darkSections.size>0)},{threshold:.001});document.querySelectorAll('.work,.faq,.manifesto').forEach(section=>contrastObserver.observe(section))}
 function closeMenu(){menu.classList.remove('open');document.body.style.overflow='';open.setAttribute('aria-expanded','false');open.focus()}
 open.addEventListener('click',()=>{const expanded=!menu.classList.contains('open');menu.classList.toggle('open',expanded);document.body.style.overflow=expanded?'hidden':'';open.setAttribute('aria-expanded',String(expanded));if(expanded)menu.querySelector('a').focus()});
 menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');document.body.style.overflow='';open.setAttribute('aria-expanded','false')}));
