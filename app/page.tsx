@@ -1,4 +1,5 @@
 import ContactForm from "@/components/ContactForm";
+import HeroScroll from "@/components/HeroScroll";
 import SiteBehavior from "@/components/SiteBehavior";
 
 const clients = [
@@ -100,21 +101,20 @@ export default function Home() {
       </a>
 
       <header className="topbar" id="topbar">
+        <a className="side-left" href="#trabalhos">
+          Projects
+        </a>
         <a className="brand" href="#" aria-label="SORA, início">
           <img src="/assets/sora-logo.svg" alt="SORA®" width={41} height={50} />
         </a>
-        <nav aria-label="Principal">
-          <a href="#trabalhos">Work</a>
-          <a href="#servicos">Services</a>
-          <a href="#manifesto">About</a>
-          <a href="#contato">Contact</a>
-        </nav>
-        <a className="talk" href="#contato">
-          Let&apos;s talk
-        </a>
-        <button className="menu-open" id="menuOpen" aria-expanded="false" aria-controls="menu">
-          Menu
-        </button>
+        <div className="right">
+          <a className="side-right" href="#contato">
+            Contact
+          </a>
+          <button className="menu-open" id="menuOpen" aria-expanded="false" aria-controls="menu">
+            Menu
+          </button>
+        </div>
       </header>
 
       <nav className="menu" id="menu" aria-label="Menu">
@@ -129,37 +129,7 @@ export default function Home() {
 
       <main id="conteudo">
         {/* Hero */}
-        <section className="hero" data-tone="dark" aria-labelledby="hero-title">
-          <picture className="hero-bg" aria-hidden="true">
-            <source media="(max-width: 760px)" srcSet="/assets/hero-mobile.webp" />
-            <img src="/assets/hero-desktop.webp" alt="" />
-          </picture>
-          <span className="hero-mark" aria-hidden="true">
-            空
-          </span>
-          <div className="hero-content">
-            <h1 id="hero-title">
-              <span className="l1">Seek order.</span>
-              <span className="l2">Resist</span>
-              <span className="l3">anything.</span>
-            </h1>
-            <div className="hero-foot">
-              <div className="hero-copy">
-                <p className="lead">We design what moves businesses forward.</p>
-                <p>Digital experiences, intelligent systems and technology built around your business.</p>
-              </div>
-              <div className="ctas">
-                <a className="btn btn-primary" href="#contato">
-                  Start a project
-                </a>
-                <a className="btn btn-ghost" href="#trabalhos">
-                  Explore our work
-                </a>
-              </div>
-            </div>
-          </div>
-          <span className="horizon" aria-hidden="true" />
-        </section>
+        <HeroScroll />
 
         {/* Manifesto */}
         <section className="manifesto" id="manifesto" data-tone="light" aria-labelledby="manifesto-title">
