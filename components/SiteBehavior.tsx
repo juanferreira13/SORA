@@ -120,12 +120,12 @@ export default function SiteBehavior() {
       updateProgress();
     }
 
-    // 5. Progresso da linha do processo, conforme a seção entra e sai da tela
-    const processEl = document.querySelector<HTMLElement>(".process-steps");
+    // 5. Progresso da curva do processo, conforme a seção entra e sai da tela
+    const processEl = document.querySelector<HTMLElement>(".process");
     if (processEl) {
       const updateProcess = () => {
         const rect = processEl.getBoundingClientRect();
-        const p = Math.min(1, Math.max(0, (window.innerHeight * 0.8 - rect.top) / (rect.height + window.innerHeight * 0.2)));
+        const p = Math.min(1, Math.max(0, (window.innerHeight * 0.85 - rect.top) / (rect.height * 0.8)));
         processEl.style.setProperty("--p", String(p));
       };
       on(window, "scroll", updateProcess, { passive: true });
