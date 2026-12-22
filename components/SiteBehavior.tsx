@@ -26,17 +26,17 @@ export default function SiteBehavior() {
     const progress = document.getElementById("progress");
     const cursor = document.getElementById("cursor");
 
-    // 1. Topbar muda de cor sobre seções escuras
-    const darkSections = new Set<Element>();
+    // 1. Topbar muda para texto escuro sobre seções claras (data-tone="light")
+    const lightSections = new Set<Element>();
     if (topbar && "IntersectionObserver" in window) {
       const contrastObserver = new IntersectionObserver(
         (entries) => {
-          entries.forEach((e) => (e.isIntersecting ? darkSections.add(e.target) : darkSections.delete(e.target)));
-          topbar.classList.toggle("light", darkSections.size > 0);
+          entries.forEach((e) => (e.isIntersecting ? lightSections.add(e.target) : lightSections.delete(e.target)));
+          topbar.classList.toggle("on-light", lightSections.size > 0);
         },
         { threshold: 0.001 },
       );
-      document.querySelectorAll(".work,.faq,.manifesto").forEach((s) => contrastObserver.observe(s));
+      document.querySelectorAll('[data-tone="light"]').forEach((s) => contrastObserver.observe(s));
       cleanups.push(() => contrastObserver.disconnect());
     }
 
@@ -120,7 +120,20 @@ export default function SiteBehavior() {
       updateProgress();
     }
 
-    // 5. Cursor personalizado (apenas com ponteiro fino)
+    // 5. Progresso da linha do processo, conforme a seção entra e sai da tela
+    const processEl = document.querySelector<HTMLElement>(".process-steps");
+    if (processEl) {
+      const updateProcess = () => {
+        const rect = processEl.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (window.innerHeight * 0.8 - rect.top) / (rect.height + window.innerHeight * 0.2)));
+        processEl.style.setProperty("--p", String(p));
+      };
+      on(window, "scroll", updateProcess, { passive: true });
+      on(window, "resize", updateProcess, { passive: true });
+      updateProcess();
+    }
+
+    // 6. Cursor personalizado (apenas com ponteiro fino)
     if (cursor) {
       if (window.matchMedia("(pointer:fine)").matches) {
         on(

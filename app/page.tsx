@@ -1,542 +1,333 @@
-import type { CSSProperties } from "react";
+import ContactForm from "@/components/ContactForm";
 import SiteBehavior from "@/components/SiteBehavior";
 
-const RED: CSSProperties = { color: "var(--red)" };
-const WHITE: CSSProperties = { color: "white" };
-const GREY: CSSProperties = { color: "#aaa" };
-const TOP_GAP: CSSProperties = { marginTop: 8 };
+const services = [
+  {
+    title: "UX/UI Design",
+    desc: "Digital interfaces, user experiences, prototypes and design systems.",
+    detail:
+      "Pesquisa, arquitetura de informação, fluxos, protótipos e sistemas de design que mantêm a interface consistente.",
+    glyph: "square",
+  },
+  {
+    title: "Web Development",
+    desc: "Institutional websites, landing pages and digital platforms.",
+    detail:
+      "Sites institucionais, landing pages e plataformas digitais, com foco em clareza, desempenho e acessibilidade.",
+    glyph: "circle",
+  },
+  {
+    title: "Digital Solutions",
+    desc: "Custom systems, ERP, dashboards, internal tools and integrations.",
+    detail:
+      "Sistemas sob medida, ERP, dashboards, ferramentas internas e integrações entre sistemas existentes.",
+    glyph: "bars",
+  },
+  {
+    title: "Automation & Technology",
+    desc: "APIs, process automation and technology-driven optimization.",
+    detail:
+      "APIs, automação de processos e otimização de operações com tecnologia, sempre ligada a um problema real.",
+    glyph: "diagonal",
+  },
+];
+
+const steps = [
+  { title: "Discover", desc: "Understand the business and its challenges." },
+  { title: "Define", desc: "Establish strategy, scope and direction." },
+  { title: "Design", desc: "Create the experience and visual language." },
+  { title: "Develop", desc: "Transform concepts into functional solutions." },
+  { title: "Evolve", desc: "Improve, optimize and scale." },
+];
+
+const reasons = [
+  { title: "Purposeful Design", desc: "Cada decisão visual possui uma função." },
+  { title: "Business Perspective", desc: "Entendemos que tecnologia precisa resolver problemas reais." },
+  { title: "Technical Execution", desc: "Do conceito à implementação." },
+  { title: "Connected Thinking", desc: "Design, desenvolvimento e estratégia trabalhando juntos." },
+];
+
+const faqs = [
+  {
+    q: "What kind of projects does SORA develop?",
+    a: "Sites institucionais, landing pages, plataformas digitais, sistemas, dashboards, automações e integrações.",
+  },
+  {
+    q: "Do you work with small businesses?",
+    a: "Sim. Atendemos empreendedores, pequenas empresas e empresas estabelecidas.",
+  },
+  {
+    q: "Can you develop custom systems?",
+    a: "Sim. Desenvolvemos sistemas e aplicações sob medida, a partir do problema do negócio.",
+  },
+  {
+    q: "Do you redesign existing websites?",
+    a: null,
+  },
+  {
+    q: "How does a project begin?",
+    a: "Começa com uma conversa para entender o negócio, os desafios e o escopo. Depois seguimos pelas etapas Discover, Define, Design, Develop e Evolve.",
+  },
+  {
+    q: "How much does a project cost?",
+    a: "Cada projeto é orçado depois que entendemos o escopo.",
+  },
+];
 
 export default function Home() {
   return (
     <>
-      <div className="progress" id="progress" aria-hidden="true" />
-      <div className="cursor-dot" id="cursor" aria-hidden="true" />
+      <a className="skip" href="#conteudo">
+        Pular para o conteúdo
+      </a>
 
-      <div className="topbar">
-        <a className="brand" href="#top" aria-label="SORA, início">
-          S O R A<span>®</span>
+      {/* Topbar e menu mobile */}
+      <header className="topbar" id="topbar">
+        <span className="label topbar-name">SORA® — Digital Experience Studio</span>
+        <a className="brand" href="#" aria-label="SORA, início">
+          <img src="/assets/sora-logo.svg" alt="SORA®" width={41} height={50} />
         </a>
-        <button className="menu-trigger" id="menuOpen" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false">
-          MENU <i />
-        </button>
-      </div>
+        <div className="right">
+          <nav aria-label="Principal">
+            <a href="#trabalhos">Work</a>
+            <a href="#servicos">Services</a>
+            <a href="#manifesto">About</a>
+            <a href="#contato">Contact</a>
+          </nav>
+          <a className="btn btn-ghost talk" href="#contato">
+            Let&apos;s talk
+          </a>
+          <button className="menu-open" id="menuOpen" aria-expanded="false" aria-controls="menu">
+            Menu
+          </button>
+        </div>
+      </header>
 
-      <nav className="menu" id="menu" aria-label="Navegação principal">
-        <div className="menu-info">
-          <div className="kanji">空</div>
-          <p>
-            Estúdio digital independente. Transformamos ideias em experiências digitais relevantes, com clareza, intenção
-            e um pouco de resistência.
-          </p>
-          <small>© SORA® — SEEK ORDER, RESIST ANYTHING.</small>
-        </div>
-        <div className="menu-links">
-          <a href="#top">
-            <span className="jp">空</span>
-            <small>INÍCIO</small>
-            <b>01</b>
-          </a>
-          <a href="#work">
-            <span className="jp">空</span>
-            <small>PROJETOS</small>
-            <b>02</b>
-          </a>
-          <a href="#studio">
-            <span className="jp">空</span>
-            <small>ESTÚDIO</small>
-            <b>03</b>
-          </a>
-          <a href="#faq">
-            <span className="jp">空</span>
-            <small>DÚVIDAS</small>
-            <b>04</b>
-          </a>
-        </div>
+      <nav className="menu" id="menu" aria-label="Menu">
+        <a href="#trabalhos">Work</a>
+        <a href="#servicos">Services</a>
+        <a href="#manifesto">About</a>
+        <a href="#contato">Contact</a>
       </nav>
 
-      <section className="hero" id="top">
-        <div className="grid" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-          <span />
-          <span />
-          <span />
-        </div>
-        <header className="hero-top reveal">
-          <div>
-            <div className="brand">
-              S O R A<span style={RED}>®</span>
-            </div>
-            <div className="micro">Digital design studio</div>
-          </div>
-          <nav className="nav" aria-label="Atalhos">
-            <a href="#work">PROJETOS</a>
-            <a href="#studio">ESTÚDIO</a>
-            <a href="#faq">DÚVIDAS</a>
-            <a href="#contact">CONTATO</a>
-          </nav>
-          <div className="field micro">
-            <span className="redtag">SORA®</span>
-            <br />
-            Estúdio digital
-            <br />
-            Brasil · Remoto
-          </div>
-        </header>
+      <div className="progress" id="progress" aria-hidden="true" />
+      <div className="cursor" id="cursor" aria-hidden="true" />
 
-        <main className="hero-main">
-          <div className="copy">
-            <div className="eyebrow reveal">Design with intention. Build with purpose.</div>
-            <h1 className="reveal">
-              <span>WE BUILD</span>
-              <span>DIGITAL</span>
-              <span className="last">
-                EXPERIENCES<span className="period" />
-              </span>
+      <main id="conteudo">
+        {/* 01 — Hero */}
+        <section className="hero" data-tone="dark" aria-labelledby="hero-title">
+          <div className="hero-bg" aria-hidden="true">
+            <img src="/assets/sora-sky-reference.png" alt="" />
+          </div>
+          <span className="hero-mark" aria-hidden="true">
+            空
+          </span>
+          <div className="hero-content">
+            <h1 id="hero-title">
+              <span>Seek order.</span>
+              <span>Resist anything.</span>
             </h1>
-            <p className="sub reveal">Transformamos ideias complexas em produtos digitais, interfaces e experiências claras.</p>
+            <div className="hero-sub">
+              <div>
+                <p className="lead">We design what moves businesses forward.</p>
+                <p>Digital experiences, intelligent systems and technology built around your business.</p>
+              </div>
+              <div className="ctas">
+                <a className="btn btn-primary" href="#contato">
+                  Start a project
+                </a>
+                <a className="btn btn-ghost" href="#trabalhos">
+                  Explore our work
+                </a>
+              </div>
+            </div>
           </div>
-          <aside className="side reveal">
-            <span className="kanji">空</span>
-            <span>Seek order / resist anything</span>
-          </aside>
-        </main>
+        </section>
 
-        <footer className="hero-bottom reveal">
-          <div className="micro">
-            <span className="accent">DISCIPLINE</span>
-            <strong>UX/UI DESIGN · DIGITAL PRODUCTS · DEVELOPMENT</strong>
-          </div>
-          <div className="micro">
-            <span className="accent">MANIFESTO</span>
-            <strong>SEEK ORDER, RESIST ANYTHING.</strong>
-          </div>
-          <div className="micro right">
-            <a className="scroll-cue" href="#work">
-              <span>Role para explorar</span>
-              <i aria-hidden="true" />
-            </a>
-          </div>
-        </footer>
-      </section>
-
-      <div className="marquee">
-        <div className="marquee-track">
-          SORA® — SEEK ORDER, RESIST ANYTHING <span>✳</span> DIGITAL EXPERIENCES BUILT WITH PURPOSE <span>✳</span> SORA® —
-          SEEK ORDER, RESIST ANYTHING <span>✳</span> DIGITAL EXPERIENCES BUILT WITH PURPOSE <span>✳</span>
-        </div>
-      </div>
-
-      {/* ───────────── Projetos ───────────── */}
-      <section className="section work" id="work">
-        <div className="section-head">
-          <div className="section-label">
-            <em>02 /</em> Selected work
-          </div>
-          <div className="section-note">
-            A selection of systems, interfaces and digital experiences shaped around real business needs.
-          </div>
-        </div>
-        <h2 className="section-title reveal">
-          SELECTED
-          <br />
-          <span className="outline">WORK.</span>
-        </h2>
-
-        <div className="project-list">
-          <a className="project reveal" href="#case-super">
-            <div className="project-num">01</div>
-            <h3>
-              SUPER SAM
-              <br />
-              BI
-            </h3>
-            <p>Dashboard financeiro e conciliação bancária para transformar dados complexos em uma visão operacional clara.</p>
-            <div className="project-meta">
-              <span>CONCEITO VISUAL</span>
-              <br />
-              UX/UI · DASHBOARDS <b className="project-arrow">↗</b>
-            </div>
-          </a>
-          <a className="project reveal" href="#case-nordgas">
-            <div className="project-num">02</div>
-            <h3>NORDGAS</h3>
-            <p>Conceito de ERP para revendas de GLP, conectando estoque, vendas, entregas e gestão financeira.</p>
-            <div className="project-meta">
-              <span>PROTÓTIPO</span>
-              <br />
-              PRODUTO · SISTEMAS <b className="project-arrow">↗</b>
-            </div>
-          </a>
-          <a className="project reveal" href="#case-support">
-            <div className="project-num">03</div>
-            <h3>
-              GRUPO
-              <br />
-              SUPPORT
-            </h3>
-            <p>Integração SIGA × SGA para conectar dados operacionais e organizar fluxos de trabalho.</p>
-            <div className="project-meta">
-              <span>CONCEITO VISUAL</span>
-              <br />
-              INTEGRAÇÃO · UX <b className="project-arrow">↗</b>
-            </div>
-          </a>
-          <a className="project reveal" href="#case-ablb">
-            <div className="project-num">04</div>
-            <h3>ABLB</h3>
-            <p>Redesign da experiência digital com foco em arquitetura da informação, identidade e interface responsiva.</p>
-            <div className="project-meta">
-              <span>CONCEITO VISUAL</span>
-              <br />
-              EXPERIÊNCIA · UI <b className="project-arrow">↗</b>
-            </div>
-          </a>
-        </div>
-
-        <div className="case-strip">
-          <article className="case-card reveal" id="case-super">
-            <div className="card-top">
-              <span>01 — DASHBOARD FINANCEIRO</span>
-              <span>CONCEITO VISUAL</span>
-            </div>
-            <div className="mock-ui">
-              <div>
-                <div className="block red">
-                  <small style={WHITE}>FINANCIAL OVERVIEW</small>
-                  <h2 style={{ font: "30px Anton", margin: "8px 0", color: "white" }}>DRE / BI</h2>
-                </div>
-                <div className="block" style={TOP_GAP}>
-                  <small>BANK TRANSACTIONS</small>
-                  <div className="bars">
-                    <i />
-                    <i />
-                    <i />
-                    <i />
-                  </div>
-                </div>
-              </div>
-              <div>
-                <div className="block">
-                  <small>ACCOUNTS</small>
-                  <h2 style={{ font: "28px Anton", margin: "8px 0" }}>OFX</h2>
-                </div>
-                <div className="block" style={TOP_GAP}>
-                  <small>RECONCILIATION</small>
-                  <h2 style={{ font: "24px Anton", margin: "8px 0", color: "#aaa" }}>MATCH</h2>
-                </div>
-              </div>
-            </div>
-            <div>
-              <h3>SUPER SAM BI</h3>
-              <small>FINANCIAL DATA, MADE CLEAR.</small>
-            </div>
-          </article>
-
-          <article className="case-card reveal" id="case-nordgas">
-            <div className="card-top">
-              <span>02 — ERP PARA GLP</span>
-              <span>PROTÓTIPO CONCEITUAL</span>
-            </div>
-            <div className="mock-ui">
-              <div>
-                <div className="block">
-                  <small>INVENTORY CONTROL</small>
-                  <h2 style={{ font: "30px Anton", margin: "8px 0" }}>GLP</h2>
-                </div>
-                <div className="block red" style={TOP_GAP}>
-                  <small style={WHITE}>SALES &amp; DELIVERIES</small>
-                  <h2 style={{ font: "28px Anton", margin: "8px 0", color: "white" }}>ERP</h2>
-                </div>
-              </div>
-              <div>
-                <div className="block">
-                  <small>STOCK FLOW</small>
-                  <h2 style={{ font: "28px Anton", margin: "8px 0" }}>FULL / EMPTY</h2>
-                </div>
-                <div className="block" style={TOP_GAP}>
-                  <small>FINANCIAL</small>
-                  <div className="bars">
-                    <i />
-                    <i />
-                    <i />
-                    <i />
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div>
-              <h3>NORDGAS</h3>
-              <small>ONE SYSTEM. EVERY OPERATION.</small>
-            </div>
-          </article>
-
-          <article className="case-card reveal" id="case-support">
-            <div className="card-top">
-              <span>03 — SIGA × SGA</span>
-              <span>CONCEITO VISUAL</span>
-            </div>
-            <div className="mock-ui">
-              <div>
-                <div className="block red">
-                  <small style={WHITE}>CONNECTED SYSTEMS</small>
-                  <h2 style={{ font: "30px Anton", margin: "8px 0", color: "white" }}>SIGA ↔ SGA</h2>
-                </div>
-                <div className="block" style={TOP_GAP}>
-                  <small>EVENTS / CLAIMS</small>
-                  <h2 style={{ font: "25px Anton", margin: "8px 0" }}>SYNC FLOW</h2>
-                </div>
-              </div>
-              <div>
-                <div className="block">
-                  <small>DATA OUTPUT</small>
-                  <h2 style={{ font: "27px Anton", margin: "8px 0" }}>SHEETS</h2>
-                </div>
-                <div className="block" style={TOP_GAP}>
-                  <small>PROCESS</small>
-                  <div className="bars">
-                    <i />
-                    <i />
-                    <i />
-                    <i />
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div>
-              <h3>GRUPO SUPPORT</h3>
-              <small>BRINGING OPERATIONAL DATA TOGETHER.</small>
-            </div>
-          </article>
-
-          <article className="case-card reveal" id="case-ablb">
-            <div className="card-top">
-              <span>04 — REDESIGN DIGITAL</span>
-              <span>CONCEITO VISUAL</span>
-            </div>
-            <div className="mock-ui">
-              <div>
-                <div className="block">
-                  <small>INFORMATION ARCHITECTURE</small>
-                  <h2 style={{ font: "29px Anton", margin: "8px 0" }}>CONTENT</h2>
-                </div>
-                <div className="block red" style={TOP_GAP}>
-                  <small style={WHITE}>VISUAL DIRECTION</small>
-                  <h2 style={{ font: "26px Anton", margin: "8px 0", color: "white" }}>ABLB</h2>
-                </div>
-              </div>
-              <div>
-                <div className="block">
-                  <small>EXPERIENCE</small>
-                  <h2 style={{ font: "27px Anton", margin: "8px 0" }}>RESPONSIVE</h2>
-                </div>
-                <div className="block" style={TOP_GAP}>
-                  <small>INTERFACE</small>
-                  <div className="bars">
-                    <i />
-                    <i />
-                    <i />
-                    <i />
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div>
-              <h3>ABLB</h3>
-              <small>A CLEARER DIGITAL PRESENCE.</small>
-            </div>
-          </article>
-        </div>
-
-        <div className="section-label" style={{ marginTop: 26, color: "#aaa" }}>
-          As apresentações visuais são conceituais; não representam capturas de produtos em produção.
-        </div>
-      </section>
-
-      {/* ───────────── Dúvidas ───────────── */}
-      <section className="section faq" id="faq">
-        <div className="section-head">
-          <div className="section-label">
-            <em>03 /</em> Perguntas frequentes
-          </div>
-          <div className="section-note">Informações diretas para dar forma ao próximo projeto.</div>
-        </div>
-        <div className="faq-grid">
-          <div>
-            <h2 className="section-title reveal">
-              DÚVIDAS
-              <br />
-              <span className="outline">COMUNS.</span>
+        {/* 02 — Manifesto */}
+        <section className="manifesto" id="manifesto" data-tone="light" aria-labelledby="manifesto-title">
+          <div className="manifesto-grid">
+            <h2 id="manifesto-title" className="reveal">
+              The world doesn&apos;t need more of the same.
             </h2>
-            <p className="faq-intro reveal">Da primeira conversa à entrega: veja como a SORA pode ajudar.</p>
+            <div className="body reveal">
+              <p className="lead">Businesses don&apos;t need more noise. They need clarity.</p>
+              <p className="lead">Websites that communicate.</p>
+              <p className="lead">Systems that simplify.</p>
+              <p className="lead">Technology that creates possibilities.</p>
+              <p>
+                We believe good design is more than appearance. It is structure, intention and function.
+                We turn challenges into experiences and ideas into products.
+              </p>
+            </div>
           </div>
-          <div className="faq-list reveal">
-            <details className="faq-item">
-              <summary>O que a SORA faz?</summary>
-              <div className="faq-answer">
-                A SORA transforma problemas de negócio em experiências digitais mais claras: pesquisa e estratégia, UX/UI,
-                produtos digitais, sites e desenvolvimento.
-              </div>
-            </details>
-            <details className="faq-item">
-              <summary>Que tipos de projetos vocês atendem?</summary>
-              <div className="faq-answer">
-                Atendemos dashboards, sistemas internos, produtos digitais, sites e experiências de marca. O escopo é
-                definido conforme o desafio e as necessidades de cada equipe.
-              </div>
-            </details>
-            <details className="faq-item">
-              <summary>Vocês trabalham com produtos existentes?</summary>
-              <div className="faq-answer">
-                Sim. Podemos revisar um produto existente, identificar pontos de atrito e propor melhorias na experiência,
-                no fluxo e na interface.
-              </div>
-            </details>
-            <details className="faq-item">
-              <summary>A SORA faz design e desenvolvimento?</summary>
-              <div className="faq-answer">
-                Sim. A SORA pode conduzir estratégia, design e desenvolvimento, ou colaborar com a equipe técnica do cliente
-                na implementação.
-              </div>
-            </details>
-            <details className="faq-item">
-              <summary>Como começa um projeto?</summary>
-              <div className="faq-answer">
-                Começamos com uma conversa sobre objetivos, público e contexto. Depois alinhamos escopo, etapas, prazos e
-                entregáveis antes de iniciar.
-              </div>
-            </details>
-            <details className="faq-item">
-              <summary>Como funciona o orçamento?</summary>
-              <div className="faq-answer">
-                O orçamento é preparado após entendermos o escopo, as prioridades e as entregas. A proposta descreve etapas,
-                investimento e condições para aprovação.
-              </div>
-            </details>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ───────────── Estúdio ───────────── */}
-      <section className="section" id="studio">
-        <div className="section-head">
-          <div className="section-label">
-            <em>04 /</em> O que fazemos
-          </div>
-          <div className="section-note">Da estratégia à interação final, design e tecnologia em um processo conectado.</div>
-        </div>
-        <div className="capabilities">
-          <div>
-            <h2 className="section-title reveal">
-              MENOS RUÍDO.
-              <br />
-              <span className="outline">MAIS</span>
-              <br />
-              SENTIDO.
-            </h2>
-            <p className="cap-intro reveal">
-              Experiências digitais bem resolvidas tornam a complexidade mais simples. Damos estrutura às ideias, intenção às
-              interfaces e função a cada detalhe.
-            </p>
-          </div>
-          <div className="cap-list">
-            <div className="cap reveal">
-              <small>01</small>
-              <strong>UX/UI Design</strong>
-              <span>↗</span>
-            </div>
-            <div className="cap reveal">
-              <small>02</small>
-              <strong>Produtos Digitais</strong>
-              <span>↗</span>
-            </div>
-            <div className="cap reveal">
-              <small>03</small>
-              <strong>Desenvolvimento Web</strong>
-              <span>↗</span>
-            </div>
-            <div className="cap reveal">
-              <small>04</small>
-              <strong>Experiência de Marca</strong>
-              <span>↗</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ───────────── Manifesto ───────────── */}
-      <section className="section manifesto">
-        <div className="section-head">
-          <div className="section-label">
-            <em>05 /</em> O princípio SORA
-          </div>
-          <div className="section-note">
-            Nosso nome nos lembra de buscar estrutura, questionar convenções e seguir em movimento.
-          </div>
-        </div>
-        <div className="manifesto-copy reveal">
-          <p>SEEK ORDER. RESIST ANYTHING.</p>
-          <h2>
-            ESTRUTURE
-            <br />
-            O CAOS<span>.</span>
-            <br />
-            QUESTIONE
-            <br />
-            O ESPERADO<span>.</span>
-          </h2>
-        </div>
-        <div className="manifesto-bottom">
-          <p>
-            Acreditamos que o melhor trabalho nasce quando clareza encontra curiosidade. Cada decisão tem intenção. Cada
-            detalhe tem seu lugar.
-          </p>
-          <b>SORA® — EST. 2026</b>
-        </div>
-      </section>
-
-      {/* ───────────── Contato ───────────── */}
-      <section className="section contact" id="contact">
-        <div className="section-head">
-          <div className="section-label">
-            <em>06 /</em> Vamos conversar
-          </div>
-          <div className="section-note">
-            Tem um problema complexo, uma ideia ousada ou um produto por nascer? Vamos dar forma a isso.
-          </div>
-        </div>
-        <div className="contact-grid">
-          <h2 className="reveal">
-            LET&apos;S
-            <br />
-            MAKE
-            <br />
-            <span>IT</span>
-            <br />
-            REAL.
-          </h2>
-          <div className="contact-action reveal">
-            <p>Colaboramos com pessoas que estão construindo coisas úteis. Conte um pouco do que você está planejando.</p>
-            <a
-              className="contact-link"
-              href="https://www.instagram.com/sora.pov/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              INICIAR UM PROJETO <b>↗</b>
+        {/* 03 — Rotas comerciais */}
+        <section data-tone="dark" aria-label="Escolha seu caminho">
+          <div className="routes">
+            <a className="route reveal" href="#contato">
+              <p className="label">Rota 01</p>
+              <h3>I need a website</h3>
+              <p>Para site institucional, landing page, plataforma ou presença digital.</p>
             </a>
-            <a className="contact-link" href="#work">
-              VER PROJETOS <b>↗</b>
+            <a className="route reveal" href="#contato">
+              <p className="label">Rota 02</p>
+              <h3>I need a solution</h3>
+              <p>Para sistemas, dashboards, automações, integrações ou ferramentas internas.</p>
             </a>
           </div>
-        </div>
-        <footer className="footer">
-          <div>© SORA® 2026</div>
-          <div>SEEK ORDER, RESIST ANYTHING.</div>
-          <div>BUILT WITH INTENTION ↗</div>
-        </footer>
-      </section>
+        </section>
+
+        {/* 04 — Serviços */}
+        <section className="services" id="servicos" data-tone="dark" aria-labelledby="services-title">
+          <div className="services-head reveal">
+            <p className="label">Services</p>
+            <h2 id="services-title">Think. Design. Build.</h2>
+          </div>
+          {services.map((s) => (
+            <article className="service reveal" key={s.title}>
+              <div className="service-title">
+                <span className={`glyph ${s.glyph}`} aria-hidden="true" />
+                <h3>{s.title}</h3>
+              </div>
+              <p className="desc">{s.desc}</p>
+              <details>
+                <summary>Saiba mais</summary>
+                <p>{s.detail}</p>
+              </details>
+            </article>
+          ))}
+        </section>
+
+        {/* 05 — Trabalhos */}
+        <section className="work" id="trabalhos" data-tone="light" aria-labelledby="work-title">
+          <div className="process-head reveal" style={{ marginBottom: 0 }}>
+            <p className="label">Selected work</p>
+            <h2 id="work-title">Selected work. Built with purpose.</h2>
+          </div>
+          <div className="work-grid">
+            <article className="case reveal">
+              <div className="mock" role="img" aria-label="Mockup NordGas (pendente)">
+                Mockup NordGas — pendente
+              </div>
+              <div className="tags">
+                <span>ERP</span>
+                <span>UX/UI</span>
+                <span>Web development</span>
+              </div>
+              <h3>NordGas</h3>
+              <p>
+                Sistema de gestão para revenda de GLP, incluindo controle de estoque, movimentações e
+                funcionalidades administrativas.
+              </p>
+            </article>
+            <article className="case reveal">
+              <div className="mock" role="img" aria-label="Mockup PJC (pendente)">
+                Mockup PJC — pendente
+              </div>
+              <div className="tags">
+                <span>Dashboards</span>
+                <span>Data</span>
+                <span>Development</span>
+              </div>
+              <h3>PJC — Business Intelligence</h3>
+              <p>
+                Projeto de visualização de dados, indicadores e dashboards para apoiar processos de análise
+                e gestão.
+              </p>
+            </article>
+            <article className="case case-reserved reveal" aria-label="Espaço reservado para novo projeto">
+              Espaço reservado para o próximo projeto
+            </article>
+          </div>
+        </section>
+
+        {/* 06 — Processo */}
+        <section className="process" data-tone="dark" aria-labelledby="process-title">
+          <div className="process-head reveal">
+            <p className="label">Process</p>
+            <h2 id="process-title">From complexity to clarity.</h2>
+          </div>
+          <ol className="process-steps">
+            {steps.map((step, i) => (
+              <li className="step reveal" key={step.title}>
+                <span className="num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3>{step.title}</h3>
+                <p>{step.desc}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* 07 — Por que SORA */}
+        <section data-tone="light" aria-labelledby="why-title">
+          <div className="process-head reveal" style={{ marginBottom: 0 }}>
+            <p className="label">Why SORA</p>
+            <h2 id="why-title">Design with intention. Technology with purpose.</h2>
+          </div>
+          <div className="why-grid">
+            {reasons.map((r) => (
+              <div className="why-item reveal" key={r.title}>
+                <h3>{r.title}</h3>
+                <p>{r.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 08 — FAQ */}
+        <section data-tone="dark" aria-labelledby="faq-title">
+          <div className="process-head reveal" style={{ marginBottom: 0 }}>
+            <p className="label">FAQ</p>
+            <h2 id="faq-title">Perguntas frequentes</h2>
+          </div>
+          <div className="faq-list">
+            {faqs.map((f) => (
+              <details className="reveal" key={f.q}>
+                <summary>{f.q}</summary>
+                {f.a ? (
+                  <p>{f.a}</p>
+                ) : (
+                  <p className="pending">Resposta a confirmar pela SORA.</p>
+                )}
+              </details>
+            ))}
+          </div>
+        </section>
+
+        {/* 09 — Contato */}
+        <section className="contact" id="contato" data-tone="dark" aria-labelledby="contact-title">
+          <h2 id="contact-title" className="reveal">
+            Let&apos;s build what&apos;s next.
+          </h2>
+          <div className="contact-grid">
+            <div className="contact-info reveal">
+              <p>Have a challenge in mind? Let&apos;s turn it into something meaningful.</p>
+              <div className="direct">
+                <p className="label">Contato direto</p>
+                <p className="pending">E-mail a definir</p>
+                <p className="pending">WhatsApp a definir</p>
+              </div>
+            </div>
+            <div className="reveal">
+              <ContactForm />
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <span>© 2026 SORA® — Digital Experience Studio</span>
+        <nav aria-label="Rodapé">
+          <a href="#trabalhos">Work</a>
+          <a href="#servicos">Services</a>
+          <a href="#manifesto">About</a>
+          <a href="#contato">Contact</a>
+        </nav>
+      </footer>
 
       <SiteBehavior />
     </>
